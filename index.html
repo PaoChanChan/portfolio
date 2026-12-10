@@ -1,517 +1,557 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paola Sanz | Full-stack developer</title>
-    <!-- <script src="https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js"></script> -->
-    <link rel="stylesheet" href="styles.css">
-    <script src="https://unpkg.com/scrollreveal"></script>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Paola Sanz | Full-stack developer">
-    <meta property="og:description" content="Junior full-stack developer con gran interés tanto por el backend como por el diseño y la experiencia del usuario.">
-    <meta property="og:image" content="https://paochanchan.github.io/portfolio/img/preview.jpg">
-    <meta property="og:url" content="https://paochanchan.github.io/portfolio/">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="es_ES">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paola Sanz | Full-stack developer</title>
+<meta name="description" content="Desarrolladora web full-stack en Sevilla. Java, Spring Boot, Angular y Oracle, con cuidado por el detalle y la claridad.">
+<meta property="og:title" content="Paola Sanz | Full-stack developer">
+<meta property="og:description" content="Desarrolladora web full-stack en Sevilla. Java, Spring Boot, Angular y Oracle, con cuidado por el detalle y la claridad.">
+<meta property="og:image" content="https://paochanchan.github.io/portfolio/img/preview.jpg">
+<meta property="og:url" content="https://paochanchan.github.io/portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<style>
+@font-face{font-family:'Migra';src:url('fonts/Migra-Extralight.woff2') format('woff2');font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:'Migra';src:url('fonts/Migra-Extrabold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Migra';src:url('fonts/MigraItalic-ExtralightItalic.woff2') format('woff2');font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:'Migra';src:url('fonts/MigraItalic-ExtraboldItalic.woff2') format('woff2');font-weight:700;font-style:italic;font-display:swap}
+
+:root{
+  --bg:#0b0b0b; --sage:#A3C1AD; --pink:#ff69b4; --lilac:#c8a2e8;
+  --card:rgba(11,11,11,.66); --line:rgba(163,193,173,.28); --text:#e9efe9; --muted:#9fb3a5;
+  --r:22px; --gap:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Migra',Georgia,serif;font-weight:300;font-size:18px;line-height:1.5;overflow-x:hidden}
+#fx{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+
+nav.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,40px);font-size:16px}
+nav.top .logo{font-weight:700;font-style:italic;font-size:22px;text-decoration:none}
+nav.top ul{display:flex;gap:6px;list-style:none;background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:5px}
+nav.top li a{display:block;padding:6px 14px;border-radius:999px;text-decoration:none;transition:background .2s,color .2s}
+nav.top li a:hover,nav.top li a.on{background:var(--sage);color:var(--bg)}
+@media(max-width:640px){nav.top ul{display:none}}
+
+main{position:relative;z-index:1}
+.scene{min-height:100vh;padding:90px clamp(16px,4vw,40px) 40px;display:flex;align-items:center}
+.bento{width:100%;max-width:1200px;margin:0 auto;display:grid;gap:var(--gap);grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(110px,auto)}
+.tile{background:var(--card);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,2.2vw,28px);position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .25s}
+.tile:hover{transform:translateY(-4px);border-color:var(--sage)}
+.tile h2{font-size:15px;font-weight:300;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.tile h3{font-weight:700;font-size:clamp(22px,2.4vw,30px);line-height:1.1;margin-bottom:8px}
+.tile p{color:var(--text)}
+.sub{color:var(--muted);font-size:16px}
+
+.hero{grid-column:span 7;grid-row:span 3;display:flex;flex-direction:column;justify-content:flex-end}
+.hero h1{font-size:clamp(72px,12.5vw,176px);line-height:.88;font-weight:700;font-style:italic;color:var(--text);letter-spacing:-.02em}
+.hero h1>span{display:block}
+.hero>*{position:relative;z-index:1}
+.hero>.topo{position:absolute;z-index:0;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);pointer-events:none;-webkit-mask-image:linear-gradient(200deg,#000 25%,rgba(0,0,0,.35) 60%,transparent 90%);mask-image:linear-gradient(200deg,#000 25%,rgba(0,0,0,.35) 60%,transparent 90%);animation:drift 30s ease-in-out infinite alternate;translate:var(--px,0) var(--py,0);transition:translate .8s cubic-bezier(.2,.8,.2,1)}
+.topo path{fill:none;stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;stroke-opacity:.4;animation:draw 2.6s cubic-bezier(.65,0,.25,1) forwards,ripple 7s ease-in-out infinite;animation-delay:calc(var(--k)*110ms),calc(2.8s + var(--k)*220ms)}
+.topo .g{stroke:var(--sage)}.topo .p{stroke:var(--pink);stroke-width:1.6}.topo .l{stroke:var(--lilac)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes ripple{0%,30%,100%{stroke-opacity:.4}12%{stroke-opacity:1;stroke-width:2.2}}
+@media(prefers-reduced-motion:reduce){.hero>.topo{animation:none;transition:none}.topo path{animation:none;stroke-dashoffset:0}}
+@keyframes drift{from{transform:translate(-14px,8px) rotate(-1deg)}to{transform:translate(14px,-8px) rotate(1deg)}}
+@media(prefers-reduced-motion:reduce){.hero::before{animation:none}}
+.hero h1 .s{color:var(--pink)}
+.hero p{margin-top:18px;max-width:30ch;font-size:clamp(20px,2vw,28px)}
+.about{grid-column:span 5;grid-row:span 2}
+.about p+p{margin-top:10px}
+.now{grid-column:span 5;grid-row:span 1;background:var(--sage);color:var(--bg);border-color:var(--sage)}
+.now h2{color:#2d4a37}
+.now h3{font-size:22px;margin:0}
+.now .pulse{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--bg);margin-right:8px;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.8);opacity:.3}}
+.stack{grid-column:span 12}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:16px;transition:background .2s,color .2s}
+.chips span:hover{background:var(--pink);color:var(--bg);border-color:var(--pink)}
+.stack .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.stack h4{font-weight:700;font-size:20px;margin-bottom:10px;color:var(--sage)}
+
+.title-tile{grid-column:span 12;background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0 4px}
+.title-tile:hover{transform:none}
+.title-tile h2{font-size:clamp(48px,8vw,110px);font-weight:700;font-style:italic;letter-spacing:-.02em;text-transform:none;color:var(--text);margin:0;line-height:1}
+.title-tile h2 em{color:var(--pink)}
+
+.slider{grid-column:span 12;position:relative}
+.track{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;border-radius:var(--r)}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:1.1fr 1fr;min-height:430px;background:var(--card);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.slide figure{position:relative;margin:0;overflow:hidden;display:grid;place-items:center;padding:clamp(22px,3.5vw,48px);background:var(--tint,#1a2a20)}
+.slide:nth-child(3n+1){--tint:#2f4a3a}.slide:nth-child(3n+2){--tint:#5c2a45}.slide:nth-child(3n){--tint:#3e3158}
+.frame{width:100%;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#fff;border:1px solid rgba(255,255,255,.35);position:relative;transform:rotate(-1.5deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.slide:hover .frame{transform:rotate(0) scale(1.02)}
+.frame .bar{height:26px;background:#1d1d1d;display:flex;align-items:center;gap:6px;padding:0 10px}
+.frame .bar i{width:9px;height:9px;border-radius:50%;background:#555;display:block}
+.frame .bar i:nth-child(1){background:#ff69b4}.frame .bar i:nth-child(2){background:#A3C1AD}.frame .bar i:nth-child(3){background:#c8a2e8}
+.frame .bar span{margin-left:10px;flex:1;max-width:70%;font-size:11px;line-height:16px;background:#2c2c2c;color:#aaa;border-radius:8px;padding:0 10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-family:system-ui,sans-serif}
+.slide img{position:absolute;left:0;top:26px;width:100%;height:calc(100% - 26px);object-fit:cover;object-position:top}
+.slide .cap{padding:clamp(22px,3vw,44px);display:flex;flex-direction:column;justify-content:center;gap:10px}
+.slide .cap p{font-size:17px}
+.slide .chips{margin-top:4px}
+.slide .chips span{font-size:14px;padding:3px 12px}
+.slide .num{font-size:14px;letter-spacing:.14em;color:var(--pink);text-transform:uppercase}
+.slide .btn{align-self:flex-start;margin-top:8px}
+.ctrl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:16px}
+.ctrl button{width:48px;height:48px;border-radius:50%;border:1px solid var(--sage);background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--text);font-size:20px;cursor:pointer;transition:background .2s,color .2s;font-family:inherit}
+.ctrl button:hover{background:var(--sage);color:var(--bg)}
+.dots{display:flex;gap:8px}
+.dots button{width:12px;height:12px;border-radius:50%;padding:0;border:1px solid var(--sage);background:transparent}
+.dots button[aria-current="true"]{background:var(--pink);border-color:var(--pink);width:30px;border-radius:999px}
+@media(max-width:900px){.slide{grid-template-columns:1fr;grid-template-rows:auto auto}}
+
+.exp{grid-column:span 6}
+.exp .row+.row{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.exp .when{font-size:14px;color:var(--pink);letter-spacing:.08em;text-transform:uppercase}
+.learn{grid-column:span 6}
+.learn li{list-style:none;padding:10px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:baseline}
+.learn .when{font-size:13px;color:var(--pink);letter-spacing:.06em;text-transform:uppercase}
+.learn li:last-child{border:0}
+.certs{grid-column:span 12}
+.cert-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 36px}
+.cert-list li{display:grid;grid-template-columns:78px 1fr;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.cert-list .when{font-size:13px;color:var(--pink);letter-spacing:.06em;text-transform:uppercase}
+.cert-list .sub{grid-column:2;font-size:14px}
+.contact{grid-column:span 12;text-align:center;padding:clamp(30px,5vw,64px)}
+.contact h2{font-size:clamp(40px,7vw,96px);font-weight:700;font-style:italic;text-transform:none;letter-spacing:-.02em;color:var(--text);margin-bottom:20px;line-height:1}
+.contact h2 em{color:var(--pink)}
+.contact .links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--sage);border-radius:999px;padding:10px 22px;text-decoration:none;font-size:17px;transition:background .2s,color .2s}
+.btn:hover{background:var(--sage);color:var(--bg)}
+.btn.main{background:var(--pink);border-color:var(--pink);color:var(--bg);font-weight:700}
+.btn.main:hover{background:var(--text);border-color:var(--text)}
+footer{position:relative;z-index:1;text-align:center;padding:20px;color:var(--muted);font-size:14px}
+
+@media(max-width:900px){
+  .bento{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .hero,.about,.now,.slider,.exp,.learn,.stack,.certs,.contact,.title-tile{grid-column:span 6}
+  .hero{min-height:0;padding-top:clamp(90px,22vw,170px)}
+  .hero h1{font-size:21vw}
+  .scene{min-height:auto;padding-top:80px}
+}
+@media(max-width:640px){
+  .title-tile h2,.contact h2{font-size:30vw;line-height:.82}
+  .hero h1{font-size:26.5vw;line-height:.85}
+  .hero{padding-top:110px}
+  .hero p{font-size:20px;margin-top:12px}
+  .title-tile h2>span,.title-tile h2 em>span,.contact h2>span,.contact h2 em>span{display:block}
+  .contact{text-align:left}
+  .contact .links{justify-content:flex-start}
+}
+.anim .ch{display:inline-block;opacity:0;transform:translateY(55%) rotate(12deg) scale(.9);transform-origin:50% 100%;transition:transform .9s cubic-bezier(.2,.9,.25,1.25),opacity .5s ease,color .25s;transition-delay:calc(var(--i)*55ms)}
+.anim.on .ch{opacity:1;transform:none}
+.anim.done .ch{transition-delay:0s;transition-duration:.35s}
+.anim.done .ch:hover{transform:translateY(-14%) rotate(-7deg) scale(1.06);color:var(--lilac)}
+@media(prefers-reduced-motion:reduce){.anim .ch{opacity:1;transform:none;transition:none}}
+@media(hover:hover) and (pointer:fine){html.fun-cursor,html.fun-cursor *{cursor:none!important}}
+.cur{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;opacity:0;transition:opacity .25s}
+.cur.show{opacity:1}
+.cur-dot{width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--pink)}
+.cur-blob{width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;border:1.5px solid var(--sage);display:grid;place-items:center;font-size:14px;font-weight:700;font-style:italic;color:var(--bg);white-space:nowrap;transition:width .35s cubic-bezier(.2,.9,.25,1.3),height .35s cubic-bezier(.2,.9,.25,1.3),margin .35s cubic-bezier(.2,.9,.25,1.3),background .3s,border-color .3s,opacity .25s}
+.cur-blob.big{width:78px;height:78px;margin:-39px 0 0 -39px;background:var(--pink);border-color:var(--pink)}
+.cur-blob.title{width:150px;height:150px;margin:-75px 0 0 -75px;background:#fff;border-color:#fff;mix-blend-mode:difference}
+.cur-blob.press{width:30px;height:30px;margin:-15px 0 0 -15px}
+.cur-p{position:fixed;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;pointer-events:none;z-index:9998;animation:burst .7s cubic-bezier(.15,.8,.3,1) forwards}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .tile{transition:none}.track{scroll-behavior:auto}.frame{transition:none}
+  .now .pulse{animation:none}
+}
+</style>
 </head>
-
 <body>
-    <header class="top-nav">
-        <nav class="d-lg-block d-none">
-            <ul>
-                <li><a href="#me">Sobre mí</a></li>
-                <li><a href="#tech">Stack</a></li>
-                <li><a href="#exp">Experiencia</a></li>
-                <li><a href="#pro">Proyectos</a></li>
-                <li><a href="#cont">Contacto</a></li>
-            </ul>
-        </nav>
-    </header>
-    <section class="introduction bg-image">
-        <div class="container-fluid">
-            <div class="row pt-5">
-                <div class="col-12 text-center mt-5 d-flex flex-column justify-content-center align-items-center">
-                    <div class="texts-bg">
-                        <h1 class="h1">Paola<br>Sanz</h1>
-                    </div>
-                </div>
-            </div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<nav class="top">
+  <a class="logo" href="#top">Paola Sanz</a>
+  <ul>
+    <li><a href="#top" data-nav>Inicio</a></li>
+    <li><a href="#proyectos" data-nav>Proyectos</a></li>
+    <li><a href="#trayectoria" data-nav>Trayectoria</a></li>
+    <li><a href="#contacto" data-nav>Contacto</a></li>
+  </ul>
+</nav>
+
+<main id="top">
+  <section class="scene" data-palette="0" id="inicio">
+    <div class="bento">
+      <article class="tile hero reveal">
+        <svg class="topo" aria-hidden="true" viewBox="0 0 800 700" preserveAspectRatio="xMidYMid slice"><path class="g" style="--k:1" pathLength="1" d="M646.7 120.0 L648.3 122.0 L649.5 124.3 L650.1 126.6 L650.0 128.9 L649.1 131.1 L647.5 133.0 L645.2 134.5 L642.5 135.5 L639.6 136.1 L636.8 136.4 L634.1 136.5 L631.7 136.6 L629.6 136.8 L627.6 137.2 L625.8 137.8 L624.0 138.5 L622.0 139.2 L620.0 139.8 L617.8 140.2 L615.6 140.4 L613.4 140.2 L611.2 139.7 L609.2 139.1 L607.2 138.2 L605.2 137.3 L603.3 136.3 L601.3 135.3 L599.3 134.2 L597.4 133.0 L595.6 131.6 L594.0 129.9 L592.9 128.1 L592.4 126.1 L592.4 124.0 L593.0 121.9 L594.1 120.0 L595.5 118.2 L597.0 116.7 L598.4 115.2 L599.5 113.9 L600.2 112.4 L600.7 110.8 L600.9 109.0 L601.1 107.0 L601.5 104.8 L602.2 102.6 L603.3 100.5 L605.0 98.7 L607.1 97.4 L609.6 96.5 L612.2 96.2 L614.9 96.4 L617.5 96.9 L620.0 97.7 L622.3 98.5 L624.4 99.4 L626.5 100.2 L628.4 101.0 L630.3 101.8 L632.2 102.7 L633.9 103.8 L635.4 105.0 L636.7 106.3 L637.8 107.8 L638.6 109.3 L639.4 110.8 L640.2 112.3 L641.0 113.7 L642.2 115.1 L643.5 116.6 L645.1 118.2Z"/><path class="g" style="--k:2" pathLength="1" d="M675.1 120.0 L676.9 124.1 L678.3 128.4 L678.9 132.9 L678.4 137.4 L676.7 141.7 L673.6 145.4 L669.3 148.3 L664.1 150.4 L658.5 151.5 L652.7 152.0 L647.3 152.0 L642.4 151.8 L638.1 151.8 L634.3 152.3 L630.9 153.4 L627.5 155.1 L624.0 157.1 L620.0 159.3 L615.6 161.2 L610.8 162.6 L605.9 163.2 L601.0 162.8 L596.3 161.6 L592.1 159.6 L588.4 157.1 L585.0 154.2 L582.1 151.1 L579.3 148.0 L576.6 144.9 L574.1 141.7 L571.7 138.5 L569.7 135.0 L568.3 131.4 L567.6 127.6 L567.7 123.7 L568.7 120.0 L570.4 116.4 L572.6 113.1 L574.8 110.1 L576.9 107.1 L578.7 104.2 L579.9 101.0 L580.8 97.5 L581.6 93.6 L582.5 89.3 L584.0 84.8 L586.2 80.5 L589.5 76.7 L593.7 73.7 L598.6 71.9 L604.1 71.3 L609.7 71.9 L615.0 73.6 L620.0 76.0 L624.4 78.7 L628.3 81.4 L631.8 83.8 L635.2 85.8 L638.5 87.4 L642.0 88.7 L645.7 89.9 L649.5 91.2 L653.2 92.8 L656.7 94.8 L659.8 97.1 L662.6 99.8 L665.0 102.8 L667.1 106.0 L669.0 109.2 L671.0 112.6 L673.1 116.2Z"/><path class="g" style="--k:3" pathLength="1" d="M705.0 120.0 L705.2 126.1 L705.0 132.3 L704.1 138.5 L702.4 144.6 L699.6 150.4 L695.4 155.7 L690.0 160.2 L683.4 163.6 L676.0 165.9 L668.2 167.1 L660.6 167.5 L653.5 167.6 L647.1 167.7 L641.4 168.3 L636.3 169.8 L631.2 172.2 L625.9 175.4 L620.0 179.1 L613.3 182.7 L605.9 185.7 L598.0 187.4 L590.0 187.6 L582.4 186.1 L575.6 183.0 L570.0 178.6 L565.6 173.2 L562.2 167.4 L559.6 161.5 L557.5 155.9 L555.4 150.6 L553.3 145.5 L551.0 140.6 L548.6 135.7 L546.5 130.6 L544.9 125.4 L544.1 120.0 L544.3 114.6 L545.5 109.2 L547.5 104.1 L549.9 99.1 L552.6 94.2 L555.3 89.4 L557.8 84.3 L560.3 78.9 L562.9 73.2 L566.0 67.3 L570.0 61.4 L575.0 56.1 L581.3 51.9 L588.5 49.1 L596.5 48.0 L604.7 48.8 L612.7 51.4 L620.0 55.2 L626.4 59.8 L631.9 64.5 L636.7 68.8 L641.2 72.2 L645.7 74.7 L650.7 76.3 L656.4 77.3 L662.8 78.1 L669.8 79.2 L676.9 80.9 L683.7 83.4 L689.8 87.0 L694.8 91.4 L698.7 96.5 L701.5 102.1 L703.3 108.0 L704.4 113.9Z"/><path class="p" style="--k:4" pathLength="1" d="M736.1 120.0 L732.8 128.1 L729.1 135.8 L725.1 143.1 L721.0 150.1 L716.5 156.9 L711.6 163.4 L705.8 169.3 L699.2 174.5 L691.6 178.7 L683.4 181.9 L674.8 184.1 L666.2 185.6 L657.9 186.7 L650.2 188.0 L642.8 189.8 L635.6 192.5 L628.1 196.0 L620.0 200.2 L611.0 204.6 L601.0 208.3 L590.3 210.9 L579.4 211.5 L568.9 209.9 L559.5 205.9 L551.8 199.9 L546.0 192.3 L542.3 183.8 L540.1 175.0 L538.9 166.6 L538.1 158.8 L536.9 151.8 L534.8 145.4 L531.9 139.4 L528.2 133.3 L524.1 126.9 L520.4 120.0 L517.5 112.6 L516.0 105.0 L516.2 97.2 L518.1 89.6 L521.4 82.3 L525.8 75.4 L531.0 68.9 L536.5 62.6 L542.4 56.4 L548.6 50.3 L555.4 44.3 L562.8 38.8 L571.2 34.1 L580.4 30.8 L590.3 29.2 L600.5 29.5 L610.6 31.9 L620.0 36.0 L628.4 41.3 L635.7 47.1 L642.0 52.6 L647.8 57.3 L653.7 60.7 L660.2 62.8 L667.9 63.9 L677.0 64.3 L687.2 64.9 L698.2 66.2 L709.2 68.8 L719.3 73.0 L727.8 78.8 L734.1 86.0 L737.8 94.1 L739.2 102.8 L738.4 111.5Z"/><path class="g" style="--k:5" pathLength="1" d="M767.1 120.0 L759.6 130.0 L751.3 139.0 L743.1 147.0 L735.5 154.5 L728.9 161.6 L723.0 168.8 L717.4 175.9 L711.8 183.1 L705.4 190.1 L698.2 196.4 L690.0 201.9 L680.9 206.4 L671.2 210.0 L661.2 212.8 L651.1 215.3 L641.0 217.8 L630.7 220.6 L620.0 223.7 L608.6 226.9 L596.4 229.8 L583.5 231.7 L570.3 232.0 L557.4 230.0 L545.7 225.6 L535.7 218.7 L528.2 209.7 L523.2 199.4 L520.6 188.4 L519.6 177.6 L519.5 167.6 L519.1 158.6 L517.7 150.5 L514.6 143.2 L509.7 135.9 L503.5 128.4 L496.7 120.0 L490.3 110.7 L485.4 100.5 L482.9 89.9 L483.3 79.2 L486.7 69.0 L492.8 59.8 L501.0 51.7 L510.7 44.8 L521.1 38.9 L531.8 33.8 L542.5 29.2 L553.1 25.0 L563.9 21.3 L574.8 18.3 L586.1 16.2 L597.5 15.5 L608.9 16.4 L620.0 19.0 L630.4 23.0 L639.8 27.9 L648.4 33.2 L656.3 38.1 L664.3 42.2 L672.7 45.1 L682.4 46.9 L693.7 48.0 L706.5 49.0 L720.6 50.8 L735.0 54.0 L748.6 59.1 L760.3 66.3 L769.0 75.5 L774.0 86.2 L775.1 97.6 L772.6 109.1Z"/><path class="g" style="--k:6" pathLength="1" d="M795.6 120.0 L785.0 131.8 L772.8 142.1 L760.6 150.9 L749.4 158.6 L740.1 165.9 L732.9 173.5 L727.4 181.7 L722.8 190.8 L718.3 200.6 L712.8 210.7 L705.8 220.5 L697.0 229.3 L686.3 236.6 L674.2 242.2 L661.2 245.9 L647.6 248.2 L633.8 249.4 L620.0 249.9 L606.1 250.1 L592.0 250.0 L577.7 249.4 L563.3 247.8 L549.0 244.8 L535.5 240.0 L523.5 233.0 L513.6 224.0 L506.2 213.3 L501.4 201.6 L498.8 189.6 L497.7 177.9 L496.9 167.1 L495.4 157.2 L492.3 148.1 L487.1 139.2 L479.9 130.0 L471.4 120.0 L462.7 108.7 L455.3 96.2 L450.4 82.7 L449.2 69.0 L452.3 55.9 L459.6 44.1 L470.6 34.2 L484.4 26.7 L499.7 21.3 L515.4 17.8 L530.8 15.5 L545.2 13.8 L558.7 12.2 L571.3 10.3 L583.5 8.3 L595.5 6.3 L607.7 4.7 L620.0 4.1 L632.3 4.6 L644.4 6.5 L656.1 9.5 L667.4 13.2 L678.5 17.1 L689.7 21.0 L701.6 24.4 L714.6 27.6 L728.8 30.8 L744.2 34.6 L760.0 39.6 L775.3 46.5 L788.8 55.5 L799.1 66.5 L805.2 79.3 L806.6 93.0 L803.2 106.9Z"/><path class="g" style="--k:7" pathLength="1" d="M819.2 120.0 L807.9 133.5 L794.3 145.2 L779.9 155.1 L766.4 163.7 L754.9 171.6 L746.1 179.7 L739.8 188.8 L735.5 199.5 L731.9 211.8 L727.8 225.3 L721.9 239.3 L713.4 252.7 L702.0 264.3 L688.0 273.2 L671.9 279.0 L654.7 281.4 L637.2 281.0 L620.0 278.4 L603.5 274.3 L587.8 269.6 L572.7 264.7 L558.0 259.7 L543.4 254.7 L529.2 249.0 L515.5 242.4 L502.9 234.4 L492.0 225.0 L483.1 214.2 L476.5 202.4 L471.8 190.2 L468.4 178.0 L465.4 166.2 L461.8 154.8 L456.9 143.6 L450.5 132.2 L442.6 120.0 L434.3 106.7 L426.7 92.0 L421.4 76.4 L419.7 60.2 L422.8 44.6 L430.9 30.5 L443.8 18.8 L460.5 10.3 L479.7 5.0 L499.9 2.6 L519.5 2.4 L537.7 3.2 L554.0 4.0 L568.4 3.8 L581.5 2.2 L594.0 -0.9 L606.6 -5.2 L620.0 -9.8 L634.3 -14.0 L649.4 -16.9 L665.1 -17.9 L680.8 -17.0 L696.2 -14.0 L711.2 -9.5 L725.7 -3.8 L740.1 2.6 L754.5 9.7 L769.2 17.4 L783.8 25.9 L798.0 35.7 L810.7 47.1 L820.9 60.0 L827.5 74.4 L829.5 89.7 L826.7 105.2Z"/><path class="p" style="--k:8" pathLength="1" d="M836.2 120.0 L827.5 134.9 L816.0 148.3 L802.7 160.1 L789.3 170.5 L776.9 180.0 L766.6 189.4 L758.8 199.7 L753.2 211.6 L748.7 225.5 L744.1 241.3 L737.9 258.1 L729.0 274.8 L716.6 289.9 L700.8 302.1 L682.1 310.1 L661.6 313.4 L640.5 312.1 L620.0 306.9 L600.9 298.8 L583.6 289.2 L567.9 279.4 L553.3 270.2 L539.2 262.1 L524.9 255.1 L510.2 248.6 L495.1 242.1 L480.1 234.7 L465.8 226.1 L453.1 215.8 L442.4 204.1 L433.9 191.2 L427.4 177.5 L422.2 163.4 L417.8 149.2 L413.5 134.8 L408.9 120.0 L404.2 104.5 L400.0 88.2 L397.4 71.1 L397.7 53.6 L401.8 36.6 L410.7 20.9 L424.4 7.7 L442.3 -2.3 L463.2 -8.6 L485.7 -11.2 L508.1 -11.0 L529.1 -9.1 L547.9 -6.9 L564.2 -5.8 L578.6 -6.8 L591.9 -10.6 L605.4 -16.9 L620.0 -25.0 L636.4 -33.7 L654.7 -41.6 L674.7 -47.3 L695.4 -49.8 L715.9 -48.7 L735.4 -43.9 L753.2 -36.0 L769.0 -25.6 L782.9 -13.6 L795.3 -0.6 L806.5 12.9 L816.7 26.9 L826.0 41.2 L833.8 56.2 L839.4 71.8 L842.1 87.9 L841.1 104.1Z"/><path class="g" style="--k:9" pathLength="1" d="M846.7 120.0 L843.5 136.0 L837.5 151.4 L829.0 165.9 L818.7 179.3 L807.7 191.8 L796.8 203.7 L787.0 215.9 L778.3 228.9 L770.6 243.5 L762.9 259.6 L754.1 277.0 L743.0 294.7 L728.8 311.3 L711.1 325.2 L690.2 335.0 L667.2 339.6 L643.3 338.6 L620.0 332.5 L598.4 322.1 L579.3 309.2 L562.7 295.4 L547.9 282.3 L534.1 271.1 L520.0 262.0 L504.6 255.1 L487.5 249.4 L468.8 244.0 L449.0 237.6 L429.5 229.4 L411.5 218.7 L396.2 205.6 L384.4 190.3 L376.4 173.5 L371.9 155.9 L370.3 137.9 L370.7 120.0 L372.3 102.2 L374.9 84.6 L378.4 66.9 L383.4 49.4 L390.6 32.3 L400.8 16.2 L414.4 2.0 L431.5 -9.7 L451.6 -18.1 L473.7 -23.0 L496.3 -24.8 L518.3 -24.4 L538.6 -23.1 L556.8 -22.3 L573.1 -23.5 L588.3 -27.6 L603.5 -34.8 L620.0 -44.7 L638.8 -56.1 L660.3 -67.3 L684.2 -76.5 L709.6 -81.9 L735.2 -82.6 L759.3 -77.9 L780.6 -68.1 L798.2 -54.1 L811.7 -37.2 L821.4 -18.6 L828.1 0.5 L832.9 19.2 L836.7 37.1 L840.1 54.3 L843.3 70.9 L845.9 87.3 L847.3 103.7Z"/><path class="g" style="--k:10" pathLength="1" d="M853.5 120.0 L857.0 137.0 L858.7 154.5 L857.5 172.2 L853.2 189.6 L845.7 206.3 L835.7 222.1 L823.9 237.1 L811.3 251.6 L798.2 266.2 L784.9 281.1 L770.8 296.6 L755.4 312.3 L737.9 327.4 L718.0 340.7 L695.4 350.8 L670.9 356.5 L645.3 357.0 L620.0 352.2 L596.3 342.5 L575.0 329.3 L556.5 314.2 L540.5 299.1 L525.9 285.5 L511.3 274.4 L495.2 266.1 L476.6 260.1 L455.1 255.2 L431.2 249.9 L405.9 242.9 L381.3 233.0 L359.2 219.7 L341.7 203.1 L329.9 183.7 L324.5 162.7 L325.0 141.2 L330.6 120.0 L339.6 99.9 L350.8 81.1 L362.7 63.5 L374.9 46.8 L387.0 30.9 L399.5 15.6 L413.0 1.1 L428.1 -12.0 L445.1 -23.4 L464.0 -32.5 L484.2 -39.0 L505.0 -43.3 L525.6 -45.9 L545.4 -48.1 L564.2 -50.9 L582.3 -55.5 L600.5 -62.4 L620.0 -71.8 L641.6 -82.9 L666.0 -94.1 L693.1 -103.8 L722.1 -110.1 L751.5 -111.3 L779.4 -106.5 L804.0 -95.5 L823.6 -79.0 L837.4 -58.3 L845.4 -35.1 L848.6 -11.2 L848.3 11.9 L846.5 33.4 L844.9 52.9 L844.6 70.6 L846.2 87.3 L849.5 103.5Z"/><path class="g" style="--k:11" pathLength="1" d="M861.8 120.0 L871.1 138.0 L880.1 157.6 L886.8 178.6 L889.4 200.4 L886.9 222.0 L878.9 242.6 L866.1 261.3 L849.5 277.9 L830.3 292.4 L809.7 305.4 L788.4 317.3 L766.8 328.5 L744.7 339.3 L721.8 349.3 L697.7 357.8 L672.4 363.7 L646.3 366.1 L620.0 364.4 L594.6 358.4 L570.9 348.5 L549.5 335.8 L530.5 321.7 L513.1 307.9 L496.4 295.5 L478.8 285.4 L459.0 277.4 L436.1 270.8 L410.1 264.4 L382.0 256.7 L353.5 246.2 L327.0 232.0 L305.0 214.0 L289.8 192.5 L282.8 168.8 L284.2 144.1 L293.4 120.0 L308.7 97.7 L327.7 77.7 L348.2 60.3 L368.1 44.8 L386.2 30.6 L402.1 16.8 L416.0 2.8 L428.8 -11.5 L441.8 -26.1 L455.9 -40.3 L471.8 -53.5 L489.7 -65.0 L509.3 -74.6 L530.2 -82.4 L551.8 -88.8 L573.8 -94.7 L596.4 -100.8 L620.0 -107.6 L645.1 -115.0 L672.1 -122.4 L701.3 -128.7 L732.0 -132.3 L763.2 -131.8 L793.1 -125.8 L819.8 -113.9 L841.4 -96.3 L856.5 -74.0 L864.9 -48.5 L866.9 -21.8 L864.2 4.4 L859.0 28.6 L853.6 50.3 L850.2 69.4 L850.4 86.7 L854.4 103.2Z"/><path class="p" style="--k:12" pathLength="1" d="M877.8 120.0 L889.9 139.4 L903.4 161.0 L915.6 184.9 L923.8 210.7 L925.8 236.9 L920.5 262.2 L907.5 285.1 L887.9 304.3 L863.3 319.5 L835.6 330.7 L806.7 338.7 L778.1 344.6 L750.5 349.5 L724.0 354.2 L698.1 359.1 L672.4 363.9 L646.4 367.9 L620.0 370.2 L593.4 369.8 L567.1 366.2 L541.8 359.4 L518.0 349.8 L495.9 338.3 L474.9 326.1 L454.2 314.2 L432.8 303.0 L409.6 292.5 L384.2 282.3 L356.8 271.1 L328.8 257.9 L301.9 241.6 L278.9 221.8 L262.1 198.6 L253.7 173.0 L254.6 146.2 L264.8 120.0 L283.0 95.8 L306.6 74.7 L332.9 56.9 L358.9 42.1 L382.3 29.1 L401.6 16.6 L416.7 3.3 L428.3 -11.9 L437.9 -29.4 L447.4 -48.6 L458.7 -68.9 L473.1 -88.7 L491.0 -106.8 L512.6 -122.1 L537.0 -133.9 L563.6 -142.2 L591.5 -147.6 L620.0 -150.6 L649.0 -152.0 L678.5 -152.3 L708.7 -151.3 L739.3 -148.7 L769.8 -143.4 L799.3 -134.7 L826.3 -121.6 L849.3 -104.0 L866.6 -82.2 L877.6 -57.2 L882.1 -30.5 L881.2 -3.6 L876.6 21.9 L870.8 45.1 L866.4 65.9 L865.5 84.5 L869.3 102.1Z"/><path class="g" style="--k:13" pathLength="1" d="M906.6 120.0 L917.6 141.4 L930.9 164.9 L943.9 191.2 L953.8 219.6 L957.9 249.2 L954.1 278.2 L941.6 304.6 L920.5 326.7 L892.4 343.4 L859.6 354.1 L824.6 359.6 L789.8 361.2 L756.9 360.7 L726.5 359.9 L698.6 360.4 L672.2 362.9 L646.4 367.4 L620.0 373.1 L592.4 378.7 L563.5 382.7 L533.8 383.7 L504.2 380.9 L475.5 374.1 L448.3 363.9 L422.9 350.9 L398.9 336.1 L375.8 320.3 L352.9 303.8 L329.7 286.7 L306.6 268.4 L284.4 248.3 L264.7 226.0 L249.6 201.4 L241.1 174.8 L240.8 147.2 L249.2 120.0 L265.8 94.6 L289.0 72.1 L316.0 53.2 L343.8 37.6 L369.7 24.3 L391.5 11.8 L408.1 -1.7 L419.9 -17.7 L428.3 -37.2 L435.4 -60.4 L443.8 -86.3 L455.7 -113.4 L472.5 -139.4 L494.7 -162.2 L522.0 -180.0 L553.0 -191.7 L586.2 -197.0 L620.0 -196.4 L653.2 -191.2 L685.1 -182.8 L715.5 -172.3 L744.6 -160.7 L772.6 -148.3 L799.4 -134.9 L824.8 -119.9 L847.9 -102.7 L867.7 -83.1 L883.0 -61.0 L893.4 -37.0 L898.7 -11.9 L899.8 13.0 L898.4 36.9 L896.5 59.2 L896.3 80.1 L899.4 100.0Z"/><path class="g" style="--k:14" pathLength="1" d="M950.3 120.0 L956.7 144.2 L964.5 169.8 L972.6 197.5 L978.8 227.1 L980.6 257.9 L976.0 288.5 L963.2 317.1 L942.0 341.6 L913.1 360.3 L878.4 372.5 L840.5 378.2 L802.0 378.4 L765.1 375.2 L731.4 370.9 L701.0 367.9 L673.3 367.9 L646.9 371.7 L620.0 379.2 L591.3 389.1 L559.9 399.4 L526.0 407.7 L490.3 412.1 L454.5 411.0 L420.2 403.8 L388.8 390.8 L361.2 372.9 L337.8 351.4 L318.0 327.8 L301.0 303.2 L286.0 278.1 L272.5 252.9 L260.4 227.3 L250.7 201.1 L244.4 174.3 L243.1 147.0 L247.7 120.0 L258.8 94.1 L275.9 70.2 L297.5 49.1 L321.6 30.9 L345.6 15.1 L367.2 0.3 L385.0 -14.9 L398.5 -32.4 L408.4 -53.5 L416.7 -78.7 L425.6 -107.6 L437.8 -138.8 L455.2 -169.8 L478.9 -197.9 L508.7 -220.5 L543.6 -235.4 L581.4 -241.4 L620.0 -238.5 L657.1 -228.0 L691.3 -211.7 L721.9 -191.9 L749.1 -170.9 L773.7 -150.3 L796.7 -131.0 L819.0 -113.1 L841.1 -96.0 L862.7 -79.0 L883.1 -61.0 L901.2 -41.5 L916.2 -20.2 L927.4 2.5 L934.9 26.0 L939.6 49.8 L942.7 73.3 L945.9 96.6Z"/><path class="l" style="--k:1" pathLength="1" d="M175.2 560.0 L174.1 561.7 L172.7 563.3 L171.2 564.7 L169.8 565.9 L168.5 567.1 L167.4 568.2 L166.5 569.5 L165.6 570.7 L164.6 572.0 L163.6 573.3 L162.3 574.4 L160.9 575.4 L159.2 576.2 L157.5 576.8 L155.6 577.2 L153.8 577.5 L151.9 577.7 L150.0 577.9 L148.1 578.1 L146.1 578.3 L144.0 578.4 L141.8 578.4 L139.7 578.1 L137.7 577.4 L136.0 576.4 L134.6 575.0 L133.6 573.4 L133.1 571.6 L133.0 569.8 L133.1 568.0 L133.2 566.4 L133.3 565.0 L133.1 563.7 L132.6 562.5 L131.8 561.3 L130.6 560.0 L129.4 558.5 L128.3 556.9 L127.5 555.0 L127.1 553.2 L127.2 551.3 L127.8 549.5 L129.0 547.9 L130.5 546.6 L132.3 545.5 L134.3 544.6 L136.3 543.9 L138.3 543.3 L140.2 542.8 L142.2 542.4 L144.1 542.1 L146.1 541.9 L148.1 542.0 L150.0 542.3 L151.8 542.8 L153.5 543.7 L155.0 544.6 L156.4 545.6 L157.6 546.6 L158.9 547.4 L160.2 548.0 L161.8 548.5 L163.6 548.9 L165.6 549.3 L167.9 549.7 L170.1 550.5 L172.2 551.5 L174.0 552.8 L175.2 554.5 L175.9 556.3 L175.8 558.1Z"/><path class="l" style="--k:2" pathLength="1" d="M200.4 560.0 L198.1 563.5 L195.1 566.5 L191.6 569.1 L188.3 571.4 L185.2 573.5 L182.7 575.5 L180.8 577.7 L179.2 580.1 L177.9 582.9 L176.4 585.8 L174.6 588.8 L172.3 591.7 L169.4 594.2 L166.0 596.1 L162.2 597.4 L158.2 598.0 L154.1 598.1 L150.0 597.8 L146.0 597.2 L142.1 596.5 L138.3 595.7 L134.6 594.8 L130.8 593.7 L127.2 592.3 L123.9 590.5 L121.0 588.3 L118.7 585.6 L117.1 582.6 L116.1 579.4 L115.7 576.2 L115.6 573.2 L115.5 570.3 L115.0 567.7 L114.1 565.2 L112.6 562.7 L110.4 560.0 L108.0 557.0 L105.6 553.6 L103.6 549.8 L102.4 545.8 L102.3 541.8 L103.5 538.0 L105.9 534.7 L109.4 532.0 L113.6 530.1 L118.2 529.0 L123.0 528.3 L127.6 528.1 L131.8 528.1 L135.8 528.0 L139.5 527.9 L143.0 527.7 L146.5 527.4 L150.0 527.3 L153.5 527.4 L156.9 527.8 L160.3 528.5 L163.5 529.6 L166.5 530.9 L169.5 532.3 L172.4 533.7 L175.5 535.0 L178.9 536.3 L182.6 537.6 L186.6 539.0 L190.6 540.8 L194.5 543.0 L197.8 545.7 L200.3 548.9 L201.6 552.5 L201.7 556.3Z"/><path class="l" style="--k:3" pathLength="1" d="M223.5 560.0 L220.7 565.1 L216.7 569.7 L212.0 573.6 L207.0 577.0 L202.4 580.0 L198.4 582.9 L195.2 586.0 L192.8 589.5 L190.9 593.6 L189.1 598.2 L186.9 603.3 L184.0 608.3 L180.1 612.9 L175.2 616.7 L169.4 619.4 L163.0 620.6 L156.5 620.6 L150.0 619.3 L143.9 617.2 L138.3 614.6 L133.1 611.9 L128.2 609.2 L123.5 606.6 L118.9 604.1 L114.4 601.7 L110.1 599.0 L106.0 596.1 L102.4 592.7 L99.5 589.0 L97.2 585.0 L95.5 580.8 L94.2 576.7 L93.0 572.5 L91.5 568.5 L89.7 564.3 L87.3 560.0 L84.6 555.3 L81.8 550.1 L79.5 544.5 L78.0 538.5 L78.0 532.5 L79.8 526.8 L83.4 521.8 L88.7 517.8 L95.3 515.1 L102.7 513.7 L110.3 513.5 L117.6 514.0 L124.4 515.0 L130.4 515.8 L135.7 516.3 L140.6 516.3 L145.3 515.6 L150.0 514.5 L155.0 513.2 L160.3 512.1 L165.9 511.5 L171.5 511.5 L177.1 512.3 L182.5 513.9 L187.6 516.0 L192.4 518.6 L197.0 521.5 L201.6 524.5 L206.2 527.7 L210.8 531.2 L215.2 535.1 L219.2 539.3 L222.3 544.1 L224.3 549.3 L224.7 554.6Z"/><path class="l" style="--k:4" pathLength="1" d="M242.5 560.0 L240.6 566.5 L237.2 572.6 L232.7 578.2 L227.5 583.1 L222.0 587.5 L216.9 591.7 L212.4 595.8 L208.6 600.3 L205.5 605.5 L202.6 611.4 L199.5 618.0 L195.6 624.8 L190.5 631.2 L184.1 636.8 L176.4 640.9 L167.8 643.0 L158.9 643.0 L150.0 641.0 L141.7 637.3 L134.4 632.6 L128.0 627.4 L122.3 622.3 L117.2 617.7 L112.1 613.8 L106.8 610.6 L101.2 607.7 L95.1 605.0 L88.9 602.0 L82.8 598.6 L77.3 594.4 L72.5 589.6 L68.6 584.3 L65.6 578.5 L63.4 572.5 L61.5 566.3 L59.9 560.0 L58.4 553.4 L57.0 546.5 L56.0 539.3 L55.8 531.9 L56.9 524.4 L59.7 517.2 L64.4 510.8 L71.0 505.7 L79.3 502.0 L88.6 500.0 L98.5 499.7 L108.1 500.5 L117.1 502.1 L125.1 503.8 L132.0 504.9 L138.2 505.1 L144.0 504.1 L150.0 502.0 L156.5 499.2 L163.7 496.2 L171.7 493.5 L180.3 491.8 L189.0 491.5 L197.4 492.7 L205.1 495.5 L211.9 499.5 L217.8 504.4 L222.7 510.0 L226.9 515.9 L230.6 521.8 L234.1 527.9 L237.2 534.0 L239.9 540.2 L241.9 546.7 L242.8 553.3Z"/><path class="l" style="--k:5" pathLength="1" d="M257.0 560.0 L257.1 567.7 L256.1 575.3 L253.6 582.8 L249.9 589.8 L245.1 596.4 L239.7 602.5 L234.0 608.2 L228.5 614.0 L223.2 620.0 L218.1 626.5 L212.8 633.5 L206.9 640.8 L200.0 648.0 L191.9 654.4 L182.5 659.3 L172.0 662.2 L161.0 662.6 L150.0 660.5 L139.7 656.1 L130.7 650.0 L122.9 642.9 L116.4 635.7 L110.7 629.1 L105.2 623.6 L99.3 619.3 L92.5 616.2 L84.6 613.6 L75.6 611.2 L66.0 608.3 L56.3 604.4 L47.4 599.2 L39.8 592.9 L34.0 585.5 L30.3 577.3 L28.5 568.7 L28.3 560.0 L29.3 551.3 L31.1 542.8 L33.5 534.4 L36.5 526.1 L40.2 518.0 L44.9 510.2 L50.9 503.1 L58.3 496.9 L67.2 492.1 L77.2 488.9 L88.0 487.3 L98.8 487.3 L109.2 488.3 L118.8 489.7 L127.4 490.8 L135.2 491.0 L142.5 489.9 L150.0 487.3 L158.2 483.5 L167.4 479.1 L177.8 474.9 L189.2 471.7 L201.1 470.2 L212.8 470.9 L223.5 474.0 L232.6 479.3 L239.7 486.4 L244.8 494.8 L248.2 503.6 L250.2 512.6 L251.4 521.2 L252.5 529.4 L253.6 537.2 L254.9 544.8 L256.2 552.4Z"/><path class="l" style="--k:6" pathLength="1" d="M269.0 560.0 L271.4 568.7 L273.5 577.9 L274.5 587.3 L273.7 596.9 L271.0 606.3 L266.4 615.1 L260.1 623.2 L252.6 630.6 L244.4 637.4 L235.8 643.9 L227.1 650.2 L218.0 656.6 L208.4 662.7 L198.1 668.4 L187.0 673.1 L175.0 676.2 L162.5 677.2 L150.0 675.8 L138.1 671.9 L127.2 666.0 L117.8 658.6 L109.8 650.6 L102.9 642.9 L96.4 636.1 L89.6 630.8 L81.6 626.8 L72.1 623.9 L60.7 621.4 L48.0 618.6 L34.6 614.6 L21.6 609.1 L10.1 601.8 L1.2 592.7 L-4.5 582.3 L-6.6 571.2 L-5.3 560.0 L-1.3 549.1 L4.8 539.0 L12.0 529.7 L19.7 521.1 L27.4 513.1 L35.1 505.6 L42.8 498.4 L50.8 491.7 L59.4 485.7 L68.8 480.7 L78.9 476.8 L89.6 474.2 L100.4 472.8 L111.0 472.2 L121.2 472.0 L131.0 471.5 L140.4 470.2 L150.0 467.7 L160.2 464.2 L171.5 459.9 L184.1 455.6 L197.9 452.0 L212.4 450.2 L226.9 450.8 L240.3 454.3 L251.7 460.6 L260.4 469.4 L266.2 480.1 L269.0 491.7 L269.5 503.4 L268.5 514.7 L267.0 525.1 L265.9 534.5 L265.8 543.3 L266.9 551.6Z"/></svg>
+        <h1 class="anim" aria-label="Paola Sanz"><span>Paola</span><span class="s">Sanz</span></h1>
+        <p>Desarrolladora full-stack.</p>
+      </article>
+      <article class="tile about reveal">
+        <h2>Sobre mí</h2>
+        <p>Soy desarrolladora web full-stack en Sevilla. Trabajo con Java, Spring Boot, Angular y Oracle en aplicaciones para la administración pública, y he construido webs a medida con PHP, JavaScript y Django.</p>
+        <p>Vengo de las letras: filóloga, traductora y profesora de formación. Quizá por eso cuido tanto el detalle y la claridad, y busco que lo que construyo se entienda a la primera.</p>
+        <!-- TODO: ampliar con el "Acerca de" de LinkedIn -->
+      </article>
+      <article class="tile now reveal">
+        <h2><span class="pulse"></span>Ahora mismo</h2>
+        <h3>Spring Boot · Angular · Oracle</h3>
+      </article>
+      <article class="tile stack reveal">
+        <h2>Stack</h2>
+        <div class="cols">
+          <div><h4>Front-end</h4><div class="chips"><span>JavaScript</span><span>HTML</span><span>CSS3</span></div></div>
+          <div><h4>Back-end</h4><div class="chips"><span>Java</span><span>Spring Boot</span><span>Python</span><span>Oracle · PL/SQL</span><span>SQL</span></div></div>
+          <div><h4>Frameworks</h4><div class="chips"><span>Angular</span><span>React</span><span>Bootstrap</span><span>Django</span><span>Git</span></div></div>
+          <div><h4>Datos y ML</h4><div class="chips"><span>Pandas</span><span>SkLearn</span></div></div>
         </div>
-    </section>
-    <div class="container-fluid px-0">
-        <div class="scrolling-banner">
-            <div class="scrolling-content">
-                <span>Full-Stack</span>
-                <img src="https://paochanchan.github.io/portfolio/img/icons/at.svg" alt="Full-Stack Icon">
-                <span>Front-End</span>
-                <img src="https://paochanchan.github.io/portfolio/img/icons/code.svg" alt="Front-End Icon">
-                <span>Design</span>
-                <img src="https://paochanchan.github.io/portfolio/img/icons/brush.svg" alt="Design Icon">
-                <span>Back-End</span>
-                <img src="https://paochanchan.github.io/portfolio/img/icons/cookie.svg" alt="Back-End Icon">
-                <span>UI/UX</span>
-                <img src="https://paochanchan.github.io/portfolio/img/icons/hand.svg" alt="UI/UX Icon">
-                <span>And FUN!!</span>
-                <img src="https://paochanchan.github.io/portfolio/img/icons/alien.svg" alt="FUN Icon">
-            </div>
-        </div>
+      </article>
     </div>
+  </section>
 
-    <div class="col-12 d-flex scroll-down">
-        <video class="webm-video mt-5" autoplay loop muted playsinline>
-            <source src="https://paochanchan.github.io/portfolio/videos/scroll.webm" type="video/webm">
-        </video>
+  <section class="scene" data-palette="1" id="proyectos">
+    <div class="bento">
+      <div class="tile title-tile reveal"><h2 class="anim" aria-label="Proyectos"><span class="l1">Pro</span><em><span class="l2">yec</span><span class="l3">tos</span></em></h2></div>
+      <div class="slider reveal" role="region" aria-roledescription="carrusel" aria-label="Proyectos">
+        <div class="track" id="track" tabindex="0">
+        <article class="slide" role="group" aria-roledescription="diapositiva" aria-label="1 de 6">
+          <figure><div class="frame"><div class="bar"><i></i><i></i><i></i><span>juntadeandalucia.es</span></div><img src="img/rdac.png" alt="Captura del RDAC, Registro de actividades, bienes, intereses y retribuciones de altos cargos de la Junta de Andalucía" loading="lazy"></div></figure>
+          <div class="cap">
+            <p class="num">01 / 06</p>
+            <h3>RDAC · Registro de Altos Cargos</h3>
+            <p class="sub">Ayesa Digital · Junta de Andalucía</p>
+            <p>Registro de actividades, bienes, intereses y retribuciones de altos cargos y otros cargos públicos de la Junta de Andalucía. Aplicación desarrollada bajo licitación pública.</p>
+            <div class="chips"><span>Angular Material</span><span>Oracle Database</span></div>
+            <a class="btn" href="https://www.juntadeandalucia.es/rdac/inicio.html" target="_blank" rel="noopener" data-cursor="ver">Visitar web →</a>
+          </div>
+        </article>
+        <article class="slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 6">
+          <figure><div class="frame"><div class="bar"><i></i><i></i><i></i><span>juntadeandalucia.es</span></div><img src="img/transparencia.png" alt="Captura de la consulta pública del Portal de Transparencia de la Junta de Andalucía" loading="lazy"></div></figure>
+          <div class="cap">
+            <p class="num">02 / 06</p>
+            <h3>Portal de Transparencia</h3>
+            <p class="sub">Ayesa Digital · Junta de Andalucía</p>
+            <p>Consulta pública de las declaraciones de actividades, bienes, intereses y retribuciones, con búsqueda general y avanzada por nombre, consejería, organismo y cargo.</p>
+            <div class="chips"><span>Angular Material</span><span>Oracle Database</span></div>
+            <a class="btn" href="https://www.juntadeandalucia.es/haciendayadministracionpublica/rdac-ptr/consultaPublica" target="_blank" rel="noopener" data-cursor="ver">Visitar web →</a>
+          </div>
+        </article>
+        <article class="slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 6">
+          <figure><div class="frame"><div class="bar"><i></i><i></i><i></i><span>reunioncantejondo.com</span></div><img src="img/cantejondo.png" alt="Captura de la web de la Reunión de Cante Jondo" loading="lazy"></div></figure>
+          <div class="cap">
+            <p class="num">03 / 06</p>
+            <h3>Reunión de Cante Jondo</h3>
+            <p class="sub">DSS Network · presentada en Fitur 2025</p>
+            <p>Web para la Reunión de Cante Jondo, parte de un proyecto cultural que incluye espectáculo, sistema de ticketing y marketplace municipal.</p>
+            <div class="chips"><span>HTML</span><span>CSS</span><span>Bootstrap</span><span>JavaScript</span><span>PHP</span></div>
+            <a class="btn" href="https://reunioncantejondo.com/" target="_blank" rel="noopener" data-cursor="ver">Visitar web →</a>
+          </div>
+        </article>
+        <article class="slide" role="group" aria-roledescription="diapositiva" aria-label="4 de 6">
+          <figure><div class="frame"><div class="bar"><i></i><i></i><i></i><span>github.com/PaoChanChan/Estore</span></div><img src="img/eshop1.png" alt="Captura del ecommerce Cacharock" loading="lazy"></div></figure>
+          <div class="cap">
+            <p class="num">04 / 06</p>
+            <h3>Ecommerce «Cacharock»</h3>
+            <p class="sub">Proyecto personal</p>
+            <p>Tienda online con valoración de productos, login, perfiles de admin, cliente y vendedor (con gráficas de ventas y beneficios), control de stock y facturas digitales.</p>
+            <div class="chips"><span>HTML</span><span>CSS</span><span>Bootstrap</span><span>JavaScript</span><span>Python</span><span>Django</span></div>
+            <a class="btn" href="https://github.com/PaoChanChan/Estore" target="_blank" rel="noopener" data-cursor="código">Ver código →</a>
+          </div>
+        </article>
+        <article class="slide" role="group" aria-roledescription="diapositiva" aria-label="5 de 6">
+          <figure><div class="frame"><div class="bar"><i></i><i></i><i></i><span>ahpro.org</span></div><img src="img/ahpro.png" alt="Captura de la web de adES Healthpro" loading="lazy"></div></figure>
+          <div class="cap">
+            <p class="num">05 / 06</p>
+            <h3>adES Healthpro</h3>
+            <p class="sub">DSS Network · web con intranet</p>
+            <p>Web a medida con intranet para la asociación, desarrollada en DSS Network.</p>
+            <div class="chips"><span>HTML</span><span>CSS</span><span>Bootstrap</span><span>JavaScript</span><span>PHP</span></div>
+            <a class="btn" href="https://www.ahpro.org/" target="_blank" rel="noopener" data-cursor="ver">Visitar web →</a>
+          </div>
+        </article>
+        <article class="slide" role="group" aria-roledescription="diapositiva" aria-label="6 de 6">
+          <figure><div class="frame"><div class="bar"><i></i><i></i><i></i><span>macmorenogalvan.pueblacazalla.com</span></div><img src="img/mac.png" alt="Captura de la web del Museo de Arte Contemporáneo de la Puebla de Cazalla" loading="lazy"></div></figure>
+          <div class="cap">
+            <p class="num">06 / 06</p>
+            <h3>Museo de Arte Contemporáneo</h3>
+            <p class="sub">Puebla de Cazalla · mantenimiento y mejoras</p>
+            <p>Proyecto ya existente al que sumé mejoras en la landing para presentar contenidos y nuevos elementos.</p>
+            <div class="chips"><span>HTML</span><span>CSS</span><span>Bootstrap</span><span>JavaScript</span><span>PHP</span></div>
+            <a class="btn" href="http://macmorenogalvan.pueblacazalla.com/" target="_blank" rel="noopener" data-cursor="ver">Visitar web →</a>
+          </div>
+        </article>
+        </div>
+        <div class="ctrl">
+          <button type="button" id="prev" aria-label="Proyecto anterior">←</button>
+          <div class="dots" id="dots"></div>
+          <button type="button" id="next" aria-label="Proyecto siguiente">→</button>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <section class="about-me py-5 bg-black" id="me">
-        <div class="container-fluid">
-            <div class="row d-flex justify-content-center align-items-center mb-3">
-                <div class="col-auto">
-                    <a href="https://github.com/PaoChanChan" target="_blank">
-                        <img src="https://paochanchan.github.io/portfolio/img/icons/github.svg" class="icon"
-                            alt="GitHub Icon">
-                    </a>
-                </div>
-                <div class="col-auto">
-                    <a href="https://www.linkedin.com/in/paola-sanz-985a55213/" target="_blank">
-                        <img src="https://paochanchan.github.io/portfolio/img/icons/linkedin.svg" class="icon"
-                            alt="LinkedIn Icon">
-                    </a>
-                </div>
-            </div>
-            <div class="row mt-5 d-flex justify-content-center align-items-center">
-                <div class="svg-container">
-                    <h2 class="text-center showup">Full-stack developer</h2>
-                    <video class="webm-video" autoplay loop muted playsinline>
-                        <source src="https://paochanchan.github.io/portfolio/videos/click.webm" type="video/webm">
-                    </video>
-                    <img src="https://paochanchan.github.io/portfolio/img/blob.svg" class="svg-image" alt="SVG 1">
-                    <img src="https://paochanchan.github.io/portfolio/img/blob2.svg" class="svg-image" alt="SVG 2">
-                    <img src="https://paochanchan.github.io/portfolio/img/blob3.svg" class="svg-image" alt="SVG 3">
-                    <img src="https://paochanchan.github.io/portfolio/img/blob4.svg" class="svg-image" alt="SVG 4">
-                    <img src="https://paochanchan.github.io/portfolio/img/blob5.svg" class="svg-image" alt="SVG 5">
-                </div>
-                <div class="col-12" id="description">
-                    <div class="custom-shape-divider-top-1737842537">
-                        <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"
-                            preserveAspectRatio="none">
-                            <path
-                                d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z"
-                                opacity=".25" class="shape-fill"></path>
-                            <path
-                                d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z"
-                                opacity=".5" class="shape-fill"></path>
-                            <path
-                                d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z"
-                                class="shape-fill"></path>
-                        </svg>
-                    </div>
-                    <p class="text-black">¡Hola! Me llamo Paola, y como has visto un poquito más arriba,
-                        soy desarrolladora full-stack, aunque tengo cierta predilección por
-                        el front-end, el diseño UX/UI y el diseño web. Me gusta mucho todo
-                        lo que sea estético, funcional e intuitivo, y disfruto desarrollando
-                        proyectos que se basan en estas tres premisas. Aunque mi formación
-                        es humanista de base, ya que soy filóloga y traductora, siempre he
-                        tenido un gran interés por el mundo tecnológico, y eso es lo que me
-                        ha traido hasta aquí.
-                        Durante muchos años me he dedicado a traducir y enseñar idiomas a personas
-                        de todos los colores y sabores, pero en 2023 decidí dar un giro a mi vida.
-                        Quédate un poco más y te iré contando sobre las tecnologías que manejo,
-                        y si te interesa saber más sobre mi experiencia laboral y formación académica,
-                        puedes descargar mi currículum <span class="bold"><a
-                                href="https://paochanchan.github.io/portfolio/docs/PaolaSanzCV.pdf"
-                                download="PaolaSanzCV.pdf" class="download-link">aquí</a>.</span></p>
-                    <button id="close-description" class="svg-button">
-                        <img src="https://paochanchan.github.io/portfolio/img/blackblob.svg" class="svg-button-image"
-                            alt="Cerrar">
-                        <span class="svg-button-text text-white">Cerrar</span>
-                    </button>
-                </div>
-            </div>
+  <section class="scene" data-palette="2" id="trayectoria">
+    <div class="bento">
+      <article class="tile exp reveal">
+        <h2>Experiencia</h2>
+        <div class="row">
+          <p class="when">Ayesa Digital · Sevilla · jul. 2026 – actualidad</p>
+          <h3>Desarrolladora web full-stack</h3>
+          <p>Desarrollo de aplicaciones bajo licitación de la Junta de Andalucía: el RDAC (Registro de Declaraciones de Actividades, Bienes y Rentas de Altos Cargos) y el Portal de Transparencia.</p>
+          <div class="chips" style="margin-top:10px"><span>Oracle Database</span><span>Angular Material</span></div>
         </div>
-    </section>
+        <div class="row">
+          <p class="when">Ayesa Digital · Sevilla · mar. – jul. 2026</p>
+          <h3>Desarrolladora web full-stack <span class="sub">(prácticas)</span></h3>
+          <p>Incorporación al equipo en modalidad híbrida, con contrato de prácticas previo a la contratación.</p>
+          <div class="chips" style="margin-top:10px"><span>Java</span><span>JavaScript</span></div>
+        </div>
+        <div class="row">
+          <p class="when">DSS Network</p>
+          <h3>Desarrolladora full-stack</h3>
+          <p>Aplicaciones web a medida, soporte del software de ticketing Blex y gestión de bases de datos.</p>
+        </div>
+        <div class="row">
+          <p class="when">Adopta un Junior · voluntariado</p>
+          <h3>Práctica de ML</h3>
+          <p>Modelo de Machine Learning para un sistema de recomendaciones.</p>
+        </div>
+        <!-- TODO: fechas, logros y experiencia previa (traducción, docencia) -->
+      </article>
+      <article class="tile learn reveal">
+        <h2>Formación</h2>
+        <ul>
+          <li><span class="when">2024 – 2026</span><span>FP Superior en Desarrollo de Aplicaciones Web<br><span class="sub">Cesur</span></span></li>
+          <li><span class="when">2023 – 2024</span><span>Programador Python<br><span class="sub">Tokio School</span></span></li>
+          <li><span class="when">2019 – 2020</span><span>Máster en Formación del Profesorado<br><span class="sub">Universidad de Granada</span></span></li>
+          <li><span class="when">2017 – 2018</span><span>Máster en Traducción Literaria<br><span class="sub">Universidad Complutense de Madrid</span></span></li>
+          <li><span class="when">2014 – 2015</span><span>English Literature and Linguistics<br><span class="sub">York St. John University</span></span></li>
+          <li><span class="when">2011 – 2015</span><span>Grado en Estudios Ingleses<br><span class="sub">Universidad de Huelva · mención de honor en Literatura Comparada y en el TFG</span></span></li>
+        </ul>
+      </article>
+      <article class="tile certs reveal">
+        <h2>Acreditaciones</h2>
+        <ul class="cert-list">
+          <li><span class="when">ago. 2026</span><span>Fundamentos de PL/SQL</span><span class="sub">OpenWebinars</span></li>
+          <li><span class="when">ago. 2026</span><span>Arquitectura BBDD Oracle</span><span class="sub">OpenWebinars</span></li>
+          <li><span class="when">ago. 2026</span><span>Spring Boot y Spring MVC 5</span><span class="sub">OpenWebinars</span></li>
+          <li><span class="when">ago. 2026</span><span>CRUD con Spring Boot, Spring Data JPA y Thymeleaf</span><span class="sub">OpenWebinars</span></li>
+          <li><span class="when">ago. 2026</span><span>Git</span><span class="sub">OpenWebinars</span></li>
+          <li><span class="when">jul. 2026</span><span>Angular: ampliando conceptos</span><span class="sub">OpenWebinars</span></li>
+          <li><span class="when">jul. 2026</span><span>Fundamentos de Angular</span><span class="sub">OpenWebinars</span></li>
+          <li><span class="when">dic. 2023</span><span>Introduction to Cybersecurity</span><span class="sub">Cisco</span></li>
+          <li><span class="when">jun. 2017</span><span>C2 Proficiency English</span><span class="sub">University of Cambridge</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
 
-    <section class="py-5 tecnologias" id="tech">
-        <div class="tech-container d-flex flex-column justify-content-center align-items-center">
-            <div class="row d-flex justify-content-center align-items-center">
-                <h2 class="text-center bold animate-on-scroll-stack">Stack</h2>
-                <div class="parent-stack">
-                    <div class="div1-stack showup">
-                        <video class="webm-video" autoplay loop muted playsinline>
-                            <source src="https://paochanchan.github.io/portfolio/videos/front.webm" type="video/webm">
-                        </video>
-                        <span class="stack-text">Front-End</span>
-                    </div>
-                    <div class="div2-stack showup">
-                        <video class="webm-video" autoplay loop muted playsinline>
-                            <source src="https://paochanchan.github.io/portfolio/videos/back.webm" type="video/webm">
-                        </video>
-                        <span class="stack-text">Back-End</span>
-                    </div>
-                    <div class="div3-stack showup">
-                        <video class="webm-video" autoplay loop muted playsinline>
-                            <source src="https://paochanchan.github.io/portfolio/videos/tools.webm" type="video/webm">
-                        </video>
-                        <span class="stack-text">Frameworks y librerías</span>
-                    </div>
-                    <div class="div4-stack showup">
-                        <span class="stack-item">JS</span>
-                        <span class="stack-item">CSS3</span>
-                        <span class="stack-item">HTML</span>
-                    </div>
-                    <div class="div5-stack showup">
-                        <span class="stack-item">Python</span>
-                        <span class="stack-item">Java</span>
-                        <span class="stack-item">SQL</span>
-                    </div>
-                    <div class="div6-stack showup">
-                        <span class="stack-item">React</span>
-                        <span class="stack-item">Bootstrap</span>
-                        <span class="stack-item">Django</span>
-                    </div>
-                    <div class="div7-stack showup">
-                        <span class="stack-item">Pandas</span>
-                        <span class="stack-item">SkLearn</span>
-                    </div>
-                </div>
-            </div>
+  <section class="scene" data-palette="3" id="contacto">
+    <div class="bento">
+      <article class="tile contact reveal">
+        <h2 class="anim" aria-label="Contacto"><span class="l1">Con</span><em><span class="l2">tac</span><span class="l3">to</span></em></h2>
+        <p class="sub" style="margin-bottom:22px">¿Tienes un proyecto en mente o quieres saber más?</p>
+        <div class="links">
+          <a class="btn main" data-cursor="¡hola!" href="mailto:paolasanzramos@gmail.com">Escríbeme</a>
+          <a class="btn" href="https://github.com/PaoChanChan" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/paola-sanz-985a55213/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" data-cursor="PDF" href="docs/PaolaSanzCV.pdf" download>Descargar CV</a>
         </div>
-        <div class="divider showup">
-            <img src="https://paochanchan.github.io/portfolio/img/arrow-17.svg" class="arrow-17" alt="Arrow Icon">
-        </div>
-    </section>
+      </article>
+    </div>
+  </section>
+</main>
+<footer>© 2026 Paola Sanz</footer>
 
-    <section class="experiencia" id="exp">
-        <div class="container-fluid container-exp">
-            <h2 class="text-center mt-4 bold  animate-on-scroll">Experiencia</h2>
-            <video class="background-video" autoplay loop muted playsinline>
-                <source src="https://paochanchan.github.io/portfolio/videos/texturas.mp4" type="video/mp4">
-            </video>
-            <div class="video-overlay"></div>
-            <div class="row d-flex my-5 mx-5 justify-content-start align-items-start">
-                <div class="col-12 col-lg-6 ps-0">
-                    <div class="card-exp showup">
-                        <h3 class="bold">DSS Network</h3>
-                        <h5>Desarrolladora de software full-stack</h5>
-                        <p>Creación de aplicaciones web a medida, soporte de software de ticketing Blex y gestión de
-                            bases de datos</p>
-                    </div>
-                </div>
-            </div>
-            <div class="row d-flex my-5 mx-5 justify-content-end align-items-end">
-                <div class="col-12 col-lg-6 ps-0">
-                    <div class="card-exp rtl showup">
-                        <h3 class="bold">Voluntariado en "Adopta un Junior"</h3>
-                        <h5>Práctica de ML</h5>
-                        <p>Creación de modelo de Machine Learning para sistema de recomendaciones</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section class="proyectos" id="pro">
-        <div class="custom-shape-divider-bottom-1737915975">
-            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"
-                preserveAspectRatio="none">
-                <path
-                    d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"
-                    class="shape-fill"></path>
-            </svg>
-        </div>
-        <div class="bubbles-container">
-            <div class="bubble">
-                <img src="https://paochanchan.github.io/portfolio/img/blob.svg" class="svg-image" alt="SVG 1">
-            </div>
-            <div class="bubble">
-                <img src="https://paochanchan.github.io/portfolio/img/blob2.svg" class="svg-image" alt="SVG 2">
-            </div>
-            <div class="bubble">
-                <img src="https://paochanchan.github.io/portfolio/img/blob3.svg" class="svg-image" alt="SVG 3">
-            </div>
-            <div class="bubble">
-                <img src="https://paochanchan.github.io/portfolio/img/blob4.svg" class="svg-image" alt="SVG 4">
-            </div>
-            <div class="bubble">
-                <img src="https://paochanchan.github.io/portfolio/img/blob5.svg" class="svg-image" alt="SVG 5">
-            </div>
-        </div>
-        <div class="container-fluid d-flex flex-column justify-content-center align-items-center">
-            <h2 class="text-center circle-text animate-on-scroll">PROYECTOS</h2>
-            <div class="bubbles-container">
-                <div class="bubble">
-                    <img src="https://paochanchan.github.io/portfolio/img/blob.svg" class="svg-image" alt="SVG 1">
-                </div>
-                <div class="bubble">
-                    <img src="https://paochanchan.github.io/portfolio/img/blob2.svg" class="svg-image" alt="SVG 2">
-                </div>
-                <div class="bubble">
-                    <img src="https://paochanchan.github.io/portfolio/img/blob3.svg" class="svg-image" alt="SVG 3">
-                </div>
-                <div class="bubble">
-                    <img src="https://paochanchan.github.io/portfolio/img/blob4.svg" class="svg-image" alt="SVG 4">
-                </div>
-                <div class="bubble">
-                    <img src="https://paochanchan.github.io/portfolio/img/blob5.svg" class="svg-image" alt="SVG 5">
-                </div>
-                <div class="bubble">
-                    <img src="https://paochanchan.github.io/portfolio/img/blob.svg" class="svg-image" alt="SVG 1">
-                </div>
-                <div class="bubble">
-                    <img src="https://paochanchan.github.io/portfolio/img/blob2.svg" class="svg-image" alt="SVG 2">
-                </div>
-                <div class="bubble">
-                    <img src="https://paochanchan.github.io/portfolio/img/blob3.svg" class="svg-image" alt="SVG 3">
-                </div>
-                <div class="bubble">
-                    <img src="https://paochanchan.github.io/portfolio/img/blob4.svg" class="svg-image" alt="SVG 4">
-                </div>
-                <div class="bubble">
-                    <img src="https://paochanchan.github.io/portfolio/img/blob5.svg" class="svg-image" alt="SVG 5">
-                </div>
-            </div>
-            <div class="slider-container mt-5">
-                <div class="slider">
-                    <!-- <div class="slide">
-                        <div class="row d-flex justify-content-center align-items-center">
-                            <div class="col-12 col-lg-6">
-                                <figure>
-                                    <img src="/img/chat.webp" alt="Proyecto 1">
-                                </figure>
-                            </div>
-                        <div class="col-12 col-lg-6">
-                            <div class="caption">
-                                <h3 class="bold">Live Chat</h3>
-                                <p>Aún en desarrollo, este proyecto consiste en la creación de un chat a tiempo real, con distintos servidores en función de la temática.</p>
-                                <div class="stack">
-                                    <span>HTML</span>
-                                    <span>CSS</span>
-                                    <span>React</span>
-                                    <span>Typescript</span>
-                                    <span>Python</span>
-                                    <span>DjangoREST</span>
-                                </div>
-                                <div class="links">
-                                    <a href="https://github.com/PaoChanChan/DjangoReactLiveChat" target="_blank">
-                                        <img src="/img/icons/github.svg" alt="GitHub Icon">
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    </div> -->
-                    <div class="slide">
-                        <div class="row d-flex justify-content-center align-items-center">
-                            <div class="col-12 col-lg-6">
-                                <figure>
-                                    <img src="https://paochanchan.github.io/portfolio/img/mac.png" alt="Proyecto 1">
-                                </figure>
-                            </div>
-                            <div class="col-12 col-lg-6">
-                                <div class="caption">
-                                    <h3 class="bold">Museo de Arte Contemporáneo de la Puebla de Cazalla</h3>
-                                    <p>Aunque este proyecto existía antes de llegar yo a la empresa, he ayudado en el mantenimiento del mismo aplicando mejoras en la landing para la presentación de contenidos y añadiendo nuevos elementos.</p>
-                                    <div class="stack">
-                                        <span>HTML</span>
-                                        <span>CSS</span>
-                                        <span>Bootstrap</span>
-                                        <span>JavaScript</span>
-                                        <span>PHP</span>
-                                    </div>
-                                    <div class="links mt-3">
-                                        <a href="http://macmorenogalvan.pueblacazalla.com/" target="_blank">
-                                            <img src="https://paochanchan.github.io/portfolio/img/icons/link.svg"
-                                                alt="Link Icon">
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="slide">
-                        <div class="row d-flex justify-content-center align-items-center">
-                            <div class="col-12 col-lg-6">
-                                <figure>
-                                    <img src="https://paochanchan.github.io/portfolio/img/eshop1.png" alt="Proyecto 1">
-                                </figure>
-                            </div>
-                            <div class="col-12 col-lg-6">
-                                <div class="caption">
-                                    <h3 class="bold">Ecommerce "Cacharock"</h3>
-                                    <p>Proyecto de Ecommerce con valoración de productos, sistema de login-logout,
-                                        perfil de admin, perfil de cliente, perfil de vendedor con gráficas de
-                                        beneficios y ventas, control de stock y generación de facturas digitales.</p>
-                                    <div class="stack">
-                                        <span>HTML</span>
-                                        <span>CSS</span>
-                                        <span>Bootstrap</span>
-                                        <span>JavaScript</span>
-                                        <span>Python</span>
-                                        <span>Django</span>
-                                    </div>
-                                    <div class="links mt-3">
-                                        <a href="https://github.com/PaoChanChan/Estore" target="_blank">
-                                            <img src="https://paochanchan.github.io/portfolio/img/icons/github.svg"
-                                                alt="GitHub Icon">
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="slide">
-                        <div class="row d-flex justify-content-center align-items-center">
-                            <div class="col-12 col-lg-6">
-                                <figure>
-                                    <img src="https://paochanchan.github.io/portfolio/img/ahpro.png" alt="Proyecto 1">
-                                </figure>
-                            </div>
-                            <div class="col-12 col-lg-6">
-                                <div class="caption">
-                                    <h3 class="bold">adES Healthpro</h3>
-                                    <p>Web a medida con intranet, realizada en DSS Network</p>
-                                    <div class="stack">
-                                        <span>HTML</span>
-                                        <span>CSS</span>
-                                        <span>Bootstrap</span>
-                                        <span>JavaScript</span>
-                                        <span>PHP</span>
-                                    </div>
-                                    <div class="links mt-3">
-                                        <a href="https://www.ahpro.org/" target="_blank">
-                                            <img src="https://paochanchan.github.io/portfolio/img/icons/link.svg"
-                                                alt="Link Icon">
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="slide">
-                        <div class="row d-flex justify-content-center align-items-center">
-                            <div class="col-12 col-lg-6">
-                                <figure>
-                                    <img src="https://paochanchan.github.io/portfolio/img/cantejondo.png"
-                                        alt="Proyecto 1">
-                                </figure>
-                            </div>
-                            <div class="col-12 col-lg-6">
-                                <div class="caption">
-                                    <h3 class="bold">Web Reunion de Cante Jondo</h3>
-                                    <p>Web para la Reunión de Cante Jondo, realizada en DSS Network y presentada en
-                                        Fitur 2025 como parte del proyecto cultural. Disponible, junto con el
-                                        espectáculo y un sistema de ticketing y marketplace municipal, a partir de julio
-                                        de 2025</p>
-                                    <div class="stack">
-                                        <span>HTML</span>
-                                        <span>CSS</span>
-                                        <span>Bootstrap</span>
-                                        <span>JavaScript</span>
-                                        <span>PHP</span>
-                                    </div>
-                                    <div class="links mt-3">
-                                        <a href="https://reunioncantejondo.com/" target="_blank">
-                                            <img src="https://paochanchan.github.io/portfolio/img/icons/link.svg"
-                                                alt="GitHub Icon">
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Agrega más slides según sea necesario -->
-                </div>
-                <img src="https://paochanchan.github.io/portfolio/img/arrow-slide.svg" class="prev d-lg-block d-none"
-                    alt="Previous">
-                <img src="https://paochanchan.github.io/portfolio/img/next.svg" class="next d-lg-block d-none"
-                    alt="Next">
-            </div>
-        </div>
-    </section>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    <section class="aprender" id="aprendiendo">
-        <div class="container">
-            <div class="row d-flex justify-content-center align-items-center">
-                <div class="col-12 col-lg-6 order-2 order-lg-1">
-                    <div class="scroll-box contained showup">
-                        <div class="scroll-header">
-                            <h2>⚡️¿Qué estoy aprendiendo?⚡️</h2>
-                        </div>
-                        <div class="scroll-content">
-                            <div class="card">
-                                <h3>FP Superior de Desarrollo de aplicaciones web</h3>
-                                <p>Cesur</p>
-                            </div>
-                            <div class="card">
-                                <h3>FIGMA</h3>
-                                <p>Udemy</p>
-                            </div>
-                            <div class="card">
-                                <h3>Diseño web UX/UI</h3>
-                                <p>CEI.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-lg-6 order-1 order-lg-2 mb-5">
-                    <div class="texto-aprendizaje showup">
-                        <p>En general, estoy en constante aprendizaje, así que si quieres saber en qué ando ahora...¡haz
-                            scroll!</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section> 
-    <section class="contacto showup" id="cont">
-        <video class="background-video" autoplay loop muted playsinline>
-            <source src="https://paochanchan.github.io/portfolio/videos/textura-contactos.mp4" type="video/mp4">
-        </video>
-        <div class="video-overlay"></div>
-        <div class="container-fluid">
-            <div class="row d-flex">
-                <div class="col-12 col-lg-6">
-                    <h2 class="text-center bold mt-5 vibrate">¿Hablamos?</h2>
-                </div>
-                <div class="col-12 col-lg-6 d-flex justify-content-center align-items-center">
-                    <div class="contact-icons">
-                        <div class="row d-flex my-5">
-                            <div class="col-auto vibrate">
-                                <a href="https://github.com/PaoChanChan" target="_blank">
-                                    <img src="https://paochanchan.github.io/portfolio/img/icons/github.svg" class="icon"
-                                        alt="GitHub Icon">
-                                </a>
-                            </div>
-                            <div class="col-auto vibrate">
-                                <a href="https://www.linkedin.com/in/paola-sanz-985a55213/" target="_blank">
-                                    <img src="https://paochanchan.github.io/portfolio/img/icons/linkedin.svg"
-                                        class="icon" alt="LinkedIn Icon">
-                                </a>
-                            </div>
-                            <div class="col-auto vibrate">
-                                <a href="mailto:paolasanzramos@gmail.com" target="_blank">
-                                    <img src="https://paochanchan.github.io/portfolio/img/icons/mail.svg" class="icon"
-                                        alt="Email">
-                                </a>
-                                <span id="email-text" class="email-text"
-                                    style="display: none;">paolasanzramos@gmail.com</span>
-                            </div>
-                            <div class="col-auto vibrate">
-                                <a href="https://paochanchan.github.io/portfolio/docs/PaolaSanzCV.pdf"
-                                    download="PaolaSanzCV.pdf">
-                                    <img src="https://paochanchan.github.io/portfolio/img/icons/cv.svg" class="icon"
-                                        alt="CV">
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        </div>
-    </section>
-    <script src="scripts.js"></script>
+  document.querySelectorAll('.reveal').forEach((el,i) => el.style.transitionDelay = (i%4)*70 + 'ms');
+  const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)} }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+
+  const track = document.getElementById('track');
+  if(track){
+    const sl = [...track.children], dots = document.getElementById('dots');
+    let idx = 0;
+    sl.forEach((_,i) => { const b = document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Ir al proyecto '+(i+1)); b.onclick = () => go(i); dots.appendChild(b); });
+    const mark = () => { [...dots.children].forEach((b,i) => b.setAttribute('aria-current', i===idx)); };
+    const go = i => { idx = (i + sl.length) % sl.length; track.scrollTo({left: sl[idx].offsetLeft - track.offsetLeft, behavior: reduce ? 'auto' : 'smooth'}); mark(); };
+    track.addEventListener('scroll', () => { const n = Math.round(track.scrollLeft / track.clientWidth); if(n !== idx){ idx = Math.max(0, Math.min(sl.length-1, n)); mark(); } }, {passive:true});
+    document.getElementById('prev').onclick = () => go(idx-1);
+    document.getElementById('next').onclick = () => go(idx+1);
+    track.addEventListener('keydown', e => { if(e.key==='ArrowRight'){e.preventDefault();go(idx+1)} if(e.key==='ArrowLeft'){e.preventDefault();go(idx-1)} });
+    mark();
+  }
+
+  document.querySelectorAll('.anim').forEach(h => {
+    let i = 0;
+    const walk = node => [...node.childNodes].forEach(n => {
+      if(n.nodeType === 3){
+        const frag = document.createDocumentFragment();
+        [...n.textContent].forEach(c => { if(!c.trim()){ frag.append(c); return; } const sp = document.createElement('span'); sp.className='ch'; sp.setAttribute('aria-hidden','true'); sp.style.setProperty('--i', i++); sp.textContent = c; frag.append(sp); });
+        n.replaceWith(frag);
+      } else walk(n);
+    });
+    walk(h);
+    const total = i;
+    const ob = new IntersectionObserver(es => es.forEach(e => {
+      if(e.isIntersecting){ h.classList.add('on'); setTimeout(() => h.classList.add('done'), reduce ? 0 : total*55 + 900); ob.unobserve(h); }
+    }), {threshold:.3});
+    ob.observe(h);
+  });
+
+  const fitTitles = () => {
+    document.querySelectorAll('.anim').forEach(h => {
+      h.style.fontSize = '';
+      if(innerWidth > 640) return;
+      const lines = [...h.querySelectorAll(':scope > span, :scope > em > span')];
+      const base = parseFloat(getComputedStyle(h).fontSize);
+      const widest = Math.max(...lines.map(l => { l.style.display = 'inline-block'; const w = l.offsetWidth; l.style.display = ''; return w; }));
+      if(widest > 0) h.style.fontSize = (base * h.clientWidth * .96 / widest) + 'px';
+    });
+  };
+  fitTitles();
+  if(document.fonts) document.fonts.ready.then(fitTitles);
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(fitTitles, 120); });
+
+  const hero = document.querySelector('.hero'), topo = hero && hero.querySelector('.topo');
+  if(topo && !reduce && matchMedia('(hover:hover)').matches){
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      topo.style.setProperty('--px', ((e.clientX - r.left)/r.width - .5) * -28 + 'px');
+      topo.style.setProperty('--py', ((e.clientY - r.top)/r.height - .5) * -22 + 'px');
+    });
+    hero.addEventListener('pointerleave', () => { topo.style.setProperty('--px','0px'); topo.style.setProperty('--py','0px'); });
+  }
+
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+    document.documentElement.classList.add('fun-cursor');
+    const dot = document.createElement('div'), blob = document.createElement('div');
+    dot.className = 'cur cur-dot'; blob.className = 'cur cur-blob';
+    document.body.append(dot, blob);
+    let x = -100, y = -100, bx = -100, by = -100, vx = 0, vy = 0;
+    addEventListener('pointermove', e => {
+      x = e.clientX; y = e.clientY;
+      dot.classList.add('show'); blob.classList.add('show');
+      const t = e.target.closest('a,button,[tabindex],.anim');
+      blob.classList.toggle('title', !!t && t.classList.contains('anim'));
+      blob.classList.toggle('big', !!t && !t.classList.contains('anim'));
+      blob.textContent = (t && t.dataset.cursor) || '';
+    });
+    document.documentElement.addEventListener('mouseleave', () => { dot.classList.remove('show'); blob.classList.remove('show'); });
+    addEventListener('pointerdown', e => {
+      blob.classList.add('press');
+      if(reduce) return;
+      const cols = ['#ff69b4','#A3C1AD','#c8a2e8'];
+      for(let i = 0; i < 10; i++){
+        const p = document.createElement('span'), a = (i/10)*Math.PI*2 + Math.random()*.4, d = 34 + Math.random()*36;
+        p.className = 'cur-p'; p.style.left = e.clientX + 'px'; p.style.top = e.clientY + 'px';
+        p.style.background = cols[i % 3];
+        p.style.setProperty('--dx', Math.cos(a)*d + 'px'); p.style.setProperty('--dy', Math.sin(a)*d + 'px');
+        p.addEventListener('animationend', () => p.remove());
+        document.body.append(p);
+      }
+    });
+    addEventListener('pointerup', () => blob.classList.remove('press'));
+    const loop = () => {
+      const k = reduce ? 1 : .18;
+      const nx = bx + (x - bx)*k, ny = by + (y - by)*k;
+      vx = nx - bx; vy = ny - by; bx = nx; by = ny;
+      const sp = Math.min(Math.hypot(vx, vy), 40), still = blob.classList.contains('big') || blob.classList.contains('title') || reduce;
+      const st = still ? 1 : 1 + sp/45, ang = Math.atan2(vy, vx)*180/Math.PI;
+      dot.style.transform = `translate(${x}px,${y}px)`;
+      blob.style.transform = `translate(${bx}px,${by}px) rotate(${still ? 0 : ang}deg) scale(${st},${1/st})`;
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+
+  const palettes = [
+    [[.64,.76,.68],[1,.41,.71],[.78,.64,.91]],
+    [[1,.41,.71],[.78,.64,.91],[.64,.76,.68]],
+    [[.78,.64,.91],[.64,.76,.68],[1,.41,.71]],
+    [[.64,.76,.68],[.78,.64,.91],[1,.41,.71]]
+  ];
+  let cur = palettes[0].map(c => c.slice()), target = 0;
+  const scenes = [...document.querySelectorAll('.scene')];
+  const links = [...document.querySelectorAll('[data-nav]')];
+  const so = new IntersectionObserver(es => es.forEach(e => {
+    if(e.isIntersecting){
+      target = +e.target.dataset.palette;
+      links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id || (e.target.id==='inicio' && a.getAttribute('href')==='#top')));
+    }
+  }), {threshold:.5});
+  scenes.forEach(s => so.observe(s));
+
+  const cv = document.getElementById('fx');
+  const gl = cv.getContext('webgl', {antialias:false, alpha:false});
+  if(!gl){ document.body.style.background = 'radial-gradient(circle at 30% 30%, #2d4a37, #0b0b0b 60%)'; cv.remove(); return; }
+
+  const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const fs = `precision mediump float;
+  uniform vec2 res;uniform float t;uniform vec2 m;uniform vec3 c0;uniform vec3 c1;uniform vec3 c2;uniform float sc;
+  void main(){
+    vec2 uv=gl_FragCoord.xy/res.y;
+    float asp=res.x/res.y;
+    float f0=0.,f1=0.,f2=0.;
+    for(int i=0;i<6;i++){
+      float k=float(i);
+      vec2 pos=vec2(asp*(.5+.4*sin(t*.23+k*1.7)), .5+.38*cos(t*.19+k*2.3+sc*3.));
+      float r=.11+.04*sin(t*.4+k);
+      float d=distance(uv,pos);
+      float v=r*r/(d*d+.0008);
+      if(i<2)f0+=v;else if(i<4)f1+=v;else f2+=v;
+    }
+    vec2 mp=vec2(m.x*asp,m.y);
+    float dm=distance(uv,mp);
+    f1+=.022/(dm*dm+.0008);
+    float F=f0+f1+f2;
+    float edge=smoothstep(.9,1.15,F);
+    vec3 col=(c0*f0+c1*f1+c2*f2)/max(F,.001);
+    float glow=smoothstep(.3,1.,F)*.18;
+    vec3 outc=col*(edge*.62+glow);
+    outc+=col*smoothstep(1.4,2.4,F)*.15;
+    gl_FragColor=vec4(outc,1.);
+  }`;
+  const mk = (type,src) => { const s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); return s; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr,mk(gl.VERTEX_SHADER,vs)); gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(pr); gl.useProgram(pr);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr,'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const U = n => gl.getUniformLocation(pr,n);
+  const uRes=U('res'),uT=U('t'),uM=U('m'),uC=[U('c0'),U('c1'),U('c2')],uS=U('sc');
+
+  const scale = Math.min(devicePixelRatio||1,1) * (innerWidth < 700 ? .4 : .5);
+  function resize(){ cv.width = Math.round(innerWidth*scale); cv.height = Math.round(innerHeight*scale); gl.viewport(0,0,cv.width,cv.height); }
+  addEventListener('resize',resize); resize();
+
+  let mx=.5,my=.5,tx=.5,ty=.5;
+  addEventListener('pointermove',e => { tx=e.clientX/innerWidth; ty=1-e.clientY/innerHeight; });
+
+  let last=0, time=0, running=true;
+  document.addEventListener('visibilitychange',() => { running = !document.hidden; if(running) requestAnimationFrame(frame); });
+  function frame(now){
+    if(!running) return;
+    const dt = Math.min((now-last)/1000||0,.05); last=now;
+    time += reduce ? 0 : dt;
+    mx += (tx-mx)*.06; my += (ty-my)*.06;
+    const tp = palettes[target];
+    for(let i=0;i<3;i++) for(let j=0;j<3;j++) cur[i][j] += (tp[i][j]-cur[i][j])*.03;
+    gl.uniform2f(uRes,cv.width,cv.height); gl.uniform1f(uT,time); gl.uniform2f(uM,mx,my);
+    gl.uniform1f(uS, scrollY/Math.max(1,document.body.scrollHeight-innerHeight));
+    for(let i=0;i<3;i++) gl.uniform3f(uC[i],...cur[i]);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    if(!reduce || true) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
